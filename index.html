@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Open Heart · Write the letter you can't say</title>
+<meta name="description" content="Open Heart helps you write kind, honest letters for the things that are hard to say. English, Tamil and Tanglish. Private, free, no sign-up.">
+<meta name="theme-color" content="#12031c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='.15' y1='0' x2='.85' y2='1'%3E%3Cstop offset='0' stop-color='%23ff8a5c'/%3E%3Cstop offset='.5' stop-color='%23ff2d6f'/%3E%3Cstop offset='1' stop-color='%23c2105f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' stroke='%231a0a24' stroke-width='3' d='M32 59C29 56.500 5 41 5 23.500 5 14 12 7.500 20.500 7.500c5 0 9.500 2.600 11.500 7 2-4.400 6.500-7 11.500-7C52 7.500 59 14 59 23.500 59 41 35 56.500 32 59z'/%3E%3Cpath d='M19 25.500l13 9.500 13-9.500' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Noto+Sans+Tamil:wght@400;500;600;700;800&family=Noto+Serif+Tamil:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sun:linear-gradient(100deg,#ff3d77 0%,#ff7a3d 45%,#ffd23f 100%);
+  --ink:#1a0a24;--r:28px;
+  --ui:"Plus Jakarta Sans","Noto Sans Tamil",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:"Fraunces","Noto Serif Tamil",Georgia,serif;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+:root[data-theme=dark]{--bg:#12031c;--fg:#fff6ee;--mut:#c4aedb;--card:#1f0a31;--card2:#2a1042;--line:rgba(255,255,255,.2);--hard:#ff3d77;--chip:#2a1042;--paper:#fff4e3}
+:root[data-theme=light]{--bg:#fff1dc;--fg:#1a0a24;--mut:#66507a;--card:#ffffff;--card2:#fff8ee;--line:#1a0a24;--hard:#1a0a24;--chip:#ffffff;--paper:#fffaf0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--ui);background:var(--bg);color:var(--fg);line-height:1.6;overflow-x:hidden;min-height:100vh;transition:background .4s,color .4s}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+a{color:inherit}
+:focus-visible{outline:3px solid #ffd23f;outline-offset:3px;border-radius:12px}
+[hidden]{display:none!important}
+.wrap{width:min(1140px,100% - 40px);margin-inline:auto}
+section{padding:clamp(56px,9vw,110px) 0}
+
+/* ambient glow */
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.bg i{position:absolute;border-radius:50%;filter:blur(110px);will-change:transform}
+.bg i:nth-child(1){width:44vmax;height:44vmax;background:#ff3d77;top:-18vmax;left:-12vmax;opacity:.38;animation:d1 24s ease-in-out infinite alternate}
+.bg i:nth-child(2){width:38vmax;height:38vmax;background:#7b3cff;top:6vmax;right:-16vmax;opacity:.4;animation:d2 28s ease-in-out infinite alternate}
+.bg i:nth-child(3){width:30vmax;height:30vmax;background:#ffb52e;bottom:-14vmax;left:30vw;opacity:.22;animation:d1 32s ease-in-out infinite alternate-reverse}
+:root[data-theme=light] .bg i:nth-child(1){opacity:.5}:root[data-theme=light] .bg i:nth-child(2){opacity:.3}:root[data-theme=light] .bg i:nth-child(3){opacity:.45}
+@keyframes d1{to{transform:translate(10vmax,8vmax) scale(1.15)}}
+@keyframes d2{to{transform:translate(-9vmax,9vmax) scale(.9)}}
+
+/* header */
+header{position:sticky;top:0;z-index:50;padding:12px 0;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:2px solid var(--line)}
+.hd{display:flex;align-items:center;gap:12px}
+.logo{display:flex;align-items:center;gap:9px;text-decoration:none;font-weight:800;letter-spacing:-.03em;font-size:1.3rem;margin-right:auto}
+.logo svg{width:42px;height:42px;filter:drop-shadow(0 6px 10px rgba(255,61,119,.55));animation:beat 2.6s ease-in-out infinite}
+.logo em{font-style:normal;background:var(--sun);-webkit-background-clip:text;background-clip:text;color:transparent}
+@keyframes beat{0%,100%{transform:scale(1)}8%{transform:scale(1.14)}16%{transform:scale(1)}24%{transform:scale(1.09)}34%{transform:scale(1)}}
+.nav{display:flex;gap:2px}
+.nav a{text-decoration:none;color:var(--mut);font-weight:700;font-size:.92rem;padding:8px 13px;border-radius:99px;transition:.2s}
+.nav a:hover{color:var(--fg);background:var(--chip)}
+.pill{display:inline-flex;padding:4px;border-radius:99px;background:var(--chip);border:2px solid var(--line)}
+.pill button{padding:6px 13px;border-radius:99px;font-size:.82rem;font-weight:800;color:var(--mut);transition:.2s;white-space:nowrap}
+.pill button[aria-pressed=true]{background:var(--sun);color:var(--ink)}
+.ib{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--chip);border:2px solid var(--line);transition:.25s}
+.ib:hover{transform:rotate(20deg) scale(1.08)}
+.ib svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+[data-theme=dark] .ib .sun{display:block}[data-theme=dark] .ib .moon{display:none}
+[data-theme=light] .ib .sun{display:none}[data-theme=light] .ib .moon{display:block}
+
+/* hero */
+.hero{padding-top:clamp(34px,5vw,70px);padding-bottom:clamp(50px,7vw,90px)}
+.hg{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,5vw,70px);align-items:center}
+.badge{display:inline-flex;align-items:center;gap:9px;padding:8px 16px;border-radius:99px;background:#ffd23f;color:var(--ink);border:2px solid var(--ink);font-size:.82rem;font-weight:800;box-shadow:3px 3px 0 var(--ink);transform:rotate(-1.5deg)}
+.badge b{width:9px;height:9px;border-radius:50%;background:#12b76a;box-shadow:0 0 0 0 rgba(18,183,106,.6);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 9px rgba(18,183,106,0)}100%{box-shadow:0 0 0 0 rgba(18,183,106,0)}}
+h1{font-size:clamp(2.7rem,7vw,5.6rem);line-height:1;letter-spacing:-.045em;font-weight:800;margin:22px 0 20px}
+:lang(ta) h1{line-height:1.18;letter-spacing:-.01em;font-size:clamp(2.2rem,5.4vw,4.2rem)}
+.g{background:var(--sun);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:-200% 0}}
+.lead{font-size:clamp(1.05rem,1.7vw,1.25rem);color:var(--mut);max-width:32em;font-weight:500}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 28px;border-radius:99px;font-weight:800;font-size:1rem;text-decoration:none;color:var(--fg);background:var(--card);border:2px solid var(--line);box-shadow:4px 4px 0 var(--hard);transition:transform .2s var(--ease),box-shadow .2s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--hard)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--hard)}
+.btn.main{background:var(--sun);color:var(--ink);border-color:var(--ink);box-shadow:4px 4px 0 var(--ink)}
+:root[data-theme=dark] .btn.main{box-shadow:4px 4px 0 #fff}
+:root[data-theme=dark] .btn.main:hover{box-shadow:7px 7px 0 #fff}
+.btn.main:hover{box-shadow:7px 7px 0 var(--ink)}
+.btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:2px 2px 0 var(--hard)}
+.trust{display:flex;flex-wrap:wrap;gap:10px 20px;margin-top:32px;color:var(--mut);font-size:.9rem;font-weight:700}
+.trust span{display:inline-flex;align-items:center;gap:7px}
+.trust svg{width:17px;height:17px;stroke:#2ee6a0;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+
+/* hero stage */
+.stage{position:relative;aspect-ratio:1/1.02;max-width:480px;margin-inline:auto;width:100%}
+.sheet{position:absolute;inset:9% 6% 9% 4%;border-radius:24px;border:2px solid var(--ink);color:var(--ink)}
+.sheet.s3{background:#8b5cf6;transform:rotate(-9deg) translate(-4%,4%)}
+.sheet.s2{background:#ff4d6d;transform:rotate(7deg) translate(4%,0)}
+.sheet.s1{background:var(--paper);transform:rotate(-2deg);padding:clamp(18px,3vw,30px);display:flex;flex-direction:column;box-shadow:8px 8px 0 var(--ink);animation:bob 7s ease-in-out infinite}
+@keyframes bob{50%{transform:rotate(-2deg) translateY(-10px)}}
+.sheet-top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.seal{width:38px;height:38px}
+.tag{font-size:.74rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:5px 12px;border-radius:99px;background:#ffd23f;border:2px solid var(--ink);color:var(--ink)}
+.tw{font-family:var(--serif);font-size:clamp(1.05rem,1.9vw,1.3rem);line-height:1.75;white-space:pre-wrap;flex:1}
+.caret{display:inline-block;width:3px;height:1.15em;background:#ff3d77;vertical-align:text-bottom;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.bigheart{position:absolute;width:38%;top:-6%;right:-6%;z-index:3;filter:drop-shadow(0 18px 18px rgba(255,61,119,.5));animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-14px) rotate(6deg)}}
+.fl{position:absolute;padding:9px 16px;border-radius:99px;border:2px solid var(--ink);color:var(--ink);box-shadow:3px 3px 0 var(--ink);font-weight:800;font-size:.86rem;animation:fl 6s ease-in-out infinite;white-space:nowrap;z-index:4}
+.fl.f1{top:6%;left:-4%;background:#ffd23f;--rt:-6deg}
+.fl.f2{top:52%;right:-6%;background:#2ee6a0;--rt:5deg;animation-delay:-2s}
+.fl.f3{bottom:0;left:4%;background:#ff9ec1;--rt:-3deg;animation-delay:-4s}
+@keyframes fl{0%,100%{transform:translateY(0) rotate(var(--rt))}50%{transform:translateY(-12px) rotate(var(--rt))}}
+
+/* marquee */
+.mq{overflow:hidden;background:#ffd23f;border-block:2px solid var(--ink);transform:rotate(-1.4deg);margin:10px -2vw 0;padding:14px 0;color:var(--ink)}
+.mq div{display:flex;width:max-content;animation:mq 34s linear infinite}
+.mq span{font-weight:800;font-size:clamp(1.1rem,2.4vw,1.6rem);letter-spacing:-.01em;padding:0 22px;white-space:nowrap}
+.mq span i{font-style:normal;color:#ff3d77;margin-left:44px}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* cards */
+.glass{position:relative;background:var(--card);border:2px solid var(--line);border-radius:var(--r);box-shadow:8px 8px 0 var(--hard)}
+.eyebrow{display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:5px 13px;border-radius:99px;background:#2ee6a0;color:var(--ink);border:2px solid var(--ink)}
+h2{font-size:clamp(2rem,4.8vw,3.4rem);line-height:1.06;letter-spacing:-.04em;font-weight:800;margin:14px 0 12px}
+:lang(ta) h2{line-height:1.25;letter-spacing:0}
+.sub{color:var(--mut);max-width:36em;font-weight:500}
+.head{text-align:center;margin-bottom:38px}
+.head .sub{margin-inline:auto}
+
+/* wizard */
+.card{padding:clamp(22px,4vw,46px);max-width:880px;margin-inline:auto}
+.prog{display:flex;gap:8px;margin-bottom:14px}
+.prog i{flex:1;height:10px;border-radius:9px;background:transparent;border:2px solid var(--line);position:relative;overflow:hidden}
+.prog i::after{content:"";position:absolute;inset:0;background:var(--sun);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
+.prog i.on::after{transform:scaleX(1)}
+.stepn{font-size:.82rem;font-weight:800;color:var(--mut);margin-bottom:6px;letter-spacing:.04em}
+.q{font-size:clamp(1.7rem,3.8vw,2.6rem);line-height:1.12;letter-spacing:-.035em;font-weight:800}
+:lang(ta) .q{line-height:1.3;letter-spacing:0}
+.qs{color:var(--mut);margin:8px 0 24px;font-size:.98rem;font-weight:500}
+.step{animation:in .5s var(--ease)}
+@keyframes in{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(172px,1fr));gap:14px}
+.opts.two{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.opt{position:relative;text-align:left;padding:16px;border-radius:22px;background:var(--card2);border:2px solid var(--line);font-weight:800;display:flex;flex-direction:column;gap:10px;min-height:100px;color:var(--fg);transition:transform .2s var(--ease),box-shadow .2s,background .2s}
+.opt .em{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;font-size:1.6rem;line-height:1;background:var(--c);border:2px solid var(--ink);transition:transform .3s var(--ease)}
+.opt:hover{transform:translate(-2px,-3px);box-shadow:5px 6px 0 var(--c)}
+.opt:hover .em{transform:rotate(-8deg) scale(1.1)}
+.opt[aria-pressed=true]{background:var(--c);color:var(--ink);border-color:var(--ink);box-shadow:5px 5px 0 var(--ink);transform:translate(-2px,-2px)}
+:root[data-theme=dark] .opt[aria-pressed=true]{box-shadow:5px 5px 0 #fff}
+.opt[aria-pressed=true] .em{background:#fff}
+.opt[aria-pressed=true]::after{content:"";position:absolute;top:12px;right:12px;width:24px;height:24px;border-radius:50%;background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/14px no-repeat;animation:pop .35s var(--ease)}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+.chips{display:flex;flex-wrap:wrap;gap:12px}
+.chip{padding:11px 20px;border-radius:99px;background:var(--card2);border:2px solid var(--line);font-weight:800;display:inline-flex;gap:9px;align-items:center;color:var(--fg);transition:transform .2s var(--ease),box-shadow .2s}
+.chip:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--c)}
+.chip[aria-pressed=true]{background:var(--c);color:var(--ink);border-color:var(--ink);box-shadow:4px 4px 0 var(--ink)}
+:root[data-theme=dark] .chip[aria-pressed=true]{box-shadow:4px 4px 0 #fff}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.f{display:block;font-size:.84rem;font-weight:800;color:var(--mut);margin:0 0 7px}
+.inp{width:100%;padding:14px 16px;border-radius:16px;background:var(--card2);border:2px solid var(--line);transition:.2s;resize:vertical;font-weight:500}
+.inp::placeholder{color:var(--mut);opacity:.7}
+.inp:focus{outline:none;border-color:#ff3d77;box-shadow:4px 4px 0 #ff3d77}
+textarea.inp{min-height:120px;margin-top:16px}
+.count{text-align:right;font-size:.78rem;color:var(--mut);margin-top:4px;font-weight:700}
+.care{display:none;margin-top:14px;padding:14px 16px;border-radius:18px;background:#ffd23f;color:var(--ink);border:2px solid var(--ink);font-size:.92rem;font-weight:500}
+.care.on{display:block;animation:in .4s var(--ease)}
+.care b{display:block;margin-bottom:3px}
+.nav2{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:30px}
+.link{color:var(--mut);font-weight:800;padding:10px 14px;border-radius:99px;transition:.2s}
+.link:hover{color:var(--fg);background:var(--chip)}
+
+/* result */
+.rh{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;justify-content:space-between;margin-bottom:20px}
+.ctl{display:flex;flex-wrap:wrap;gap:14px}
+.ctl>div>span{display:block;font-size:.74rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin:0 0 6px 4px}
+.paperwrap{position:relative;margin:10px 0 4px}
+.paper{position:relative;background:var(--paper);color:var(--ink);border-radius:22px;padding:clamp(24px,4vw,42px) clamp(22px,4vw,46px) clamp(26px,4vw,44px);font-family:var(--serif);font-size:clamp(1.06rem,1.9vw,1.26rem);line-height:1.9;white-space:pre-wrap;min-height:230px;outline:none;border:2px solid var(--ink);box-shadow:8px 8px 0 #ff3d77}
+.paper:focus{box-shadow:8px 8px 0 #ffd23f}
+.paper.write{animation:unfold .8s var(--ease)}
+@keyframes unfold{from{opacity:0;transform:translateY(24px) rotate(-1.5deg)}to{opacity:1;transform:none}}
+.paper.burn{animation:burn 1.7s ease-in forwards}
+@keyframes burn{0%{filter:none}30%{filter:sepia(1) saturate(4) hue-rotate(-18deg) brightness(.9)}100%{filter:sepia(1) brightness(.15) blur(5px);opacity:0;transform:translateY(-70px) scale(.9) rotate(2deg)}}
+.seal2{position:absolute;right:-14px;top:-24px;width:66px;height:66px;z-index:2;transform:rotate(12deg);filter:drop-shadow(0 8px 8px rgba(255,61,119,.5));animation:beat 3s ease-in-out infinite}
+.hint{font-size:.84rem;color:var(--mut);margin:14px 4px 0;font-weight:600}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.act{display:inline-flex;align-items:center;gap:9px;padding:12px 19px;border-radius:99px;font-weight:800;font-size:.92rem;background:var(--card2);color:var(--fg);border:2px solid var(--line);text-decoration:none;box-shadow:3px 3px 0 var(--hard);transition:transform .2s var(--ease),box-shadow .2s}
+.act:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--hard)}
+.act svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.act.main{background:var(--sun);color:var(--ink);border-color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
+:root[data-theme=dark] .act.main{box-shadow:3px 3px 0 #fff}
+.act.wa{background:#25d366;color:var(--ink);border-color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
+:root[data-theme=dark] .act.wa{box-shadow:3px 3px 0 #fff}
+.tips{margin-top:28px;padding:18px 22px;border-radius:20px;background:var(--card2);border:2px dashed var(--line)}
+.tips h3{font-size:1rem;margin-bottom:8px}
+.tips li{list-style:none;position:relative;padding-left:28px;color:var(--mut);font-size:.94rem;margin:6px 0;font-weight:500}
+.tips li::before{content:"♥";position:absolute;left:0;color:#ff3d77}
+.drafts{margin-top:22px}
+.drafts h3{font-size:1.05rem;margin-bottom:14px}
+.dr{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:18px;background:var(--card2);border:2px solid var(--line);margin-bottom:10px}
+.dr .em{font-size:1.4rem}
+.dr p{flex:1;font-size:.9rem;color:var(--mut);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.dr button{font-weight:800;font-size:.85rem;padding:7px 14px;border-radius:99px;background:var(--chip);border:2px solid var(--line)}
+.dr .del{color:#ff6b81}
+
+/* bento: colour blocks */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.bc{padding:30px;display:flex;flex-direction:column;gap:10px;color:var(--ink);border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);transition:transform .25s var(--ease),box-shadow .25s}
+:root[data-theme=dark] .bc{box-shadow:6px 6px 0 #fff}
+.bc:hover{transform:translate(-3px,-4px) rotate(-.6deg);box-shadow:10px 10px 0 var(--ink)}
+:root[data-theme=dark] .bc:hover{box-shadow:10px 10px 0 #fff}
+.bc .ic{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;font-size:1.7rem;background:#fff;border:2px solid var(--ink)}
+.bc h3{font-size:1.3rem;letter-spacing:-.02em}
+.bc p{font-size:.98rem;font-weight:500;opacity:.82}
+.bc.a{grid-column:span 4;background:#ff6b8b}.bc.b{grid-column:span 2;background:#ffd23f}.bc.c{grid-column:span 2;background:#2ee6a0}.bc.d{grid-column:span 4;background:#b79bff}
+.help{padding:clamp(26px,4vw,48px);max-width:880px;margin-inline:auto;text-align:center;background:#ffd23f;color:var(--ink);border:2px solid var(--ink);box-shadow:8px 8px 0 #ff3d77}
+.help .sub{color:rgba(26,10,36,.78)}
+.help .eyebrow{background:#fff}
+.hl{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+.hl a{text-decoration:none;padding:20px 12px;border-radius:20px;background:#fff;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);transition:.2s var(--ease)}
+.hl a:hover{transform:translate(-2px,-3px);box-shadow:7px 7px 0 var(--ink)}
+.hl b{display:block;font-size:2.1rem;letter-spacing:-.03em;color:#e0115f}
+.hl small{color:rgba(26,10,36,.75);font-size:.84rem;font-weight:700}
+footer{padding:36px 0 56px;text-align:center;color:var(--mut);font-size:.9rem;font-weight:600}
+footer b{color:var(--fg)}
+
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,30px);padding:13px 22px;border-radius:99px;background:#ffd23f;color:var(--ink);font-weight:800;font-size:.92rem;opacity:0;pointer-events:none;transition:.35s var(--ease);z-index:100;box-shadow:4px 4px 0 var(--ink);max-width:calc(100vw - 32px);text-align:center;border:2px solid var(--ink)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.hb{position:fixed;pointer-events:none;z-index:90;font-size:22px;animation:rise 1.4s ease-out forwards}
+@keyframes rise{from{opacity:1;transform:translate(0,0) scale(.6)}to{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.3) rotate(var(--rot))}}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:900px){
+  .hg{grid-template-columns:1fr}
+  .stage{max-width:380px;order:-1}
+  .nav{display:none}
+  .bc.a,.bc.d{grid-column:span 6}.bc.b,.bc.c{grid-column:span 3}
+}
+@media (max-width:560px){
+  .wrap{width:calc(100% - 28px)}
+  .hd{gap:8px}
+  .logo span{display:none}
+  .pill button{padding:6px 9px;font-size:.76rem}
+  .row2{grid-template-columns:1fr}
+  .bc.b,.bc.c{grid-column:span 6}
+  .opts{grid-template-columns:1fr 1fr}
+  .opts.two{grid-template-columns:1fr}
+  .opt{min-height:88px}
+  .hl{grid-template-columns:1fr}
+  .btn{padding:14px 22px}
+  .act{padding:11px 15px}
+  .glass{box-shadow:5px 5px 0 var(--hard)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="hg1" x1="0.15" y1="0" x2="0.85" y2="1"><stop offset="0" stop-color="#ff8a5c"/><stop offset=".5" stop-color="#ff2d6f"/><stop offset="1" stop-color="#c2105f"/></linearGradient><radialGradient id="hg2" cx=".3" cy=".25" r=".6"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><symbol id="hrt" viewBox="0 0 64 64"><path d="M32 59C29 56.500 5 41 5 23.500 5 14 12 7.500 20.500 7.500c5 0 9.500 2.600 11.500 7 2-4.400 6.500-7 11.500-7C52 7.500 59 14 59 23.500 59 41 35 56.500 32 59z" fill="url(#hg1)" stroke="#1a0a24" stroke-width="2.600" stroke-linejoin="round"/><path d="M32 59C29 56.500 5 41 5 23.500 5 14 12 7.500 20.500 7.500c5 0 9.500 2.600 11.500 7 2-4.400 6.500-7 11.500-7C52 7.500 59 14 59 23.500 59 41 35 56.500 32 59z" fill="url(#hg2)"/><path d="M19 25.500l13 9.500 13-9.500" fill="none" stroke="#fff" stroke-width="3.600" stroke-linecap="round" stroke-linejoin="round"/><rect x="18.500" y="23" width="27" height="20" rx="4" fill="none" stroke="#fff" stroke-width="3.200" stroke-linejoin="round"/><circle cx="50" cy="12" r="2.600" fill="#ffd23f" stroke="#1a0a24" stroke-width="1.400"/></symbol></svg>
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<header>
+  <div class="wrap hd">
+    <a class="logo" href="#top" aria-label="Open Heart">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#hrt"/></svg>
+      <span>Open <em>Heart</em></span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#write" data-i="nav_write">Write a letter</a>
+      <a href="#how" data-i="nav_how">Why it's safe</a>
+      <a href="#help" data-i="nav_help">Help</a>
+    </nav>
+    <div class="pill" id="uiLang" role="group" aria-label="Language">
+      <button type="button" data-v="en" aria-pressed="true">EN</button>
+      <button type="button" data-v="ta" aria-pressed="false">தமிழ்</button>
+      <button type="button" data-v="tg" aria-pressed="false">Tanglish</button>
+    </div>
+    <button class="ib" id="themeBtn" type="button" aria-label="Switch dark or light theme">
+      <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hg">
+      <div>
+        <span class="badge"><b></b><span data-i="badge">Free · No sign-up · Private</span></span>
+        <h1 data-ih="h1">Say what your <span class="g">heart</span> can't say.</h1>
+        <p class="lead" data-i="lead">Hard to say it out loud? Answer five quick questions and get a kind, honest letter you can edit, send, or just keep.</p>
+        <div class="cta">
+          <a class="btn main" href="#write"><span data-i="cta1">Write my letter</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn" href="#how" data-i="cta2">Why it's safe</a>
+        </div>
+        <div class="trust">
+          <span><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><i data-i="t1" style="font-style:normal">Stays on your device</i></span>
+          <span><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><i data-i="t2" style="font-style:normal">No AI, no servers</i></span>
+          <span><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><i data-i="t3" style="font-style:normal">3 languages</i></span>
+        </div>
+      </div>
+      <div class="stage" aria-hidden="true">
+        <svg class="bigheart" viewBox="0 0 64 64"><use href="#hrt"/></svg>
+        <div class="sheet s3"></div><div class="sheet s2"></div>
+        <div class="sheet s1">
+          <div class="sheet-top"><svg class="seal" viewBox="0 0 64 64"><use href="#hrt"/></svg><span class="tag" id="twTag">English</span></div>
+          <p class="tw"><span id="tw"></span><span class="caret"></span></p>
+        </div>
+        <span class="fl f1" data-i="fl1">🕊️ I'm sorry</span>
+        <span class="fl f2" data-i="fl2">🌙 I miss you</span>
+        <span class="fl f3" data-i="fl3">🌸 Thank you</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="mq" aria-hidden="true"><div><span>Sorry<i>♥</i></span><span>மன்னிக்கவும்<i>♥</i></span><span>Naan sorry kekkanum<i>♥</i></span><span>Thank you<i>♥</i></span><span>நன்றி<i>♥</i></span><span>Nandri<i>♥</i></span><span>I miss you<i>♥</i></span><span>மிஸ் பண்றேன்<i>♥</i></span><span>Miss pannuren<i>♥</i></span><span>I need space<i>♥</i></span><span>இடைவெளி வேண்டும்<i>♥</i></span><span>Space vendum<i>♥</i></span><span>Sorry<i>♥</i></span><span>மன்னிக்கவும்<i>♥</i></span><span>Naan sorry kekkanum<i>♥</i></span><span>Thank you<i>♥</i></span><span>நன்றி<i>♥</i></span><span>Nandri<i>♥</i></span><span>I miss you<i>♥</i></span><span>மிஸ் பண்றேன்<i>♥</i></span><span>Miss pannuren<i>♥</i></span><span>I need space<i>♥</i></span><span>இடைவெளி வேண்டும்<i>♥</i></span><span>Space vendum<i>♥</i></span></div></div>
+
+  <section id="write" style="padding-top:clamp(56px,8vw,100px)">
+    <div class="wrap">
+      <div class="head rv">
+        <span class="eyebrow" data-i="w_eye">Letter writer</span>
+        <h2 data-i="w_h">Let's write it together</h2>
+        <p class="sub" data-i="w_s">No right or wrong answers. Nothing leaves this page.</p>
+      </div>
+
+      <div class="card glass rv" id="wizard">
+        <div class="prog" id="prog" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <p class="stepn" id="stepn"></p>
+
+        <fieldset class="step" data-step="1" style="border:0">
+          <legend class="q" data-i="q1">Who is this letter for?</legend>
+          <p class="qs" data-i="h_one">Pick one</p>
+          <div class="opts" id="relOpts"></div>
+        </fieldset>
+
+        <fieldset class="step" data-step="2" style="border:0" hidden>
+          <legend class="q" data-i="q2">What do you want to say?</legend>
+          <p class="qs" data-i="h_one">Pick one</p>
+          <div class="opts two" id="sitOpts"></div>
+        </fieldset>
+
+        <fieldset class="step" data-step="3" style="border:0" hidden>
+          <legend class="q" data-i="q3">How are you feeling?</legend>
+          <p class="qs" data-i="h_many">Pick any that fit</p>
+          <div class="chips" id="feelOpts"></div>
+        </fieldset>
+
+        <fieldset class="step" data-step="4" style="border:0" hidden>
+          <legend class="q" data-i="q4">A little detail</legend>
+          <p class="qs" data-i="h_opt">Optional, but it makes the letter yours</p>
+          <div class="row2">
+            <div><label class="f" for="theirName" data-i="l_their">Their name</label><input class="inp" id="theirName" maxlength="40" autocomplete="off" data-ip="p_their" placeholder="e.g. Priya"></div>
+            <div><label class="f" for="myName" data-i="l_my">Your name (for the sign-off)</label><input class="inp" id="myName" maxlength="40" autocomplete="off" data-ip="p_my" placeholder="e.g. Kajan"></div>
+          </div>
+          <textarea class="inp" id="what" maxlength="400" data-ip="p_what" aria-label="What happened" placeholder="e.g. you cancelled our plans again without telling me"></textarea>
+          <p class="count"><span id="cnt">0</span>/400</p>
+          <div class="care" id="care" role="status"></div>
+        </fieldset>
+
+        <fieldset class="step" data-step="5" style="border:0" hidden>
+          <legend class="q" data-i="q5">What would help you most?</legend>
+          <p class="qs" data-i="h_one">Pick one</p>
+          <div class="opts two" id="outOpts"></div>
+        </fieldset>
+
+        <div class="nav2">
+          <button class="link" type="button" id="back" hidden data-i="back">← Back</button>
+          <span style="flex:1"></span>
+          <button class="btn main" type="button" id="next" disabled><span id="nextT">Next</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+      </div>
+
+      <div class="card glass" id="result" hidden>
+        <div class="rh">
+          <div><span class="eyebrow" data-i="r_eye">Ready</span><h2 style="margin:6px 0 0;font-size:clamp(1.6rem,3.4vw,2.4rem)" data-i="r_h">Your letter</h2></div>
+          <div class="ctl">
+            <div><span data-i="r_tone">Tone</span>
+              <div class="pill" id="toneSeg" role="group" aria-label="Tone">
+                <button type="button" data-v="soft" aria-pressed="true"></button>
+                <button type="button" data-v="warm" aria-pressed="false"></button>
+                <button type="button" data-v="direct" aria-pressed="false"></button>
+                <button type="button" data-v="firm" aria-pressed="false"></button>
+              </div></div>
+            <div><span data-i="r_lang">Language</span>
+              <div class="pill" id="langSeg" role="group" aria-label="Letter language">
+                <button type="button" data-v="en" aria-pressed="true">English</button>
+                <button type="button" data-v="ta" aria-pressed="false">தமிழ்</button>
+                <button type="button" data-v="tg" aria-pressed="false">Tanglish</button>
+              </div></div>
+          </div>
+        </div>
+        <div class="paperwrap">
+          <svg class="seal2" viewBox="0 0 64 64" aria-hidden="true"><use href="#hrt"/></svg>
+          <div class="paper" id="paper" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Your letter, you can edit it"></div>
+        </div>
+        <p class="hint" data-i="r_hint">Tap the letter to edit any word.</p>
+        <div class="acts">
+          <button class="act main" type="button" id="copy"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span data-i="a_copy">Copy</span></button>
+          <a class="act wa" id="wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-13.4 7.8L3 21l1.3-4.4A9 9 0 1 1 21 12z"/></svg>WhatsApp</a>
+          <button class="act" type="button" id="regen"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14-4M4 5v4h4M4 13a8 8 0 0 0 14 4M20 19v-4h-4"/></svg><span data-i="a_regen">Rewrite</span></button>
+          <button class="act" type="button" id="save"><svg viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5zM8 4v5h7M8 20v-6h8v6"/></svg><span data-i="a_save">Save privately</span></button>
+          <button class="act" type="button" id="burn">🔥 <span data-i="a_burn">Let it go</span></button>
+        </div>
+        <div class="tips">
+          <h3 data-i="tip_h">Before you send</h3>
+          <ul><li data-i="tip1">Read it out loud once. Does it sound like you?</li><li data-i="tip2">Pick a calm moment, not the middle of an argument.</li><li data-i="tip3">You can send it later. There's no rush.</li></ul>
+        </div>
+        <div class="nav2">
+          <button class="link" type="button" id="edit" data-i="r_edit">← Change my answers</button>
+          <button class="link" type="button" id="again" data-i="r_new">Start a new letter</button>
+        </div>
+      </div>
+
+      <div class="drafts card glass" id="drafts" hidden style="margin-top:20px">
+        <h3 data-i="d_h">Saved on this device</h3>
+        <div id="draftList"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" style="padding-top:20px">
+    <div class="wrap">
+      <div class="head rv"><span class="eyebrow" data-i="h_eye">Why it's safe</span><h2 data-i="h_h">Built to feel safe</h2><p class="sub" data-i="h_s">Because these are the words you've been holding in.</p></div>
+      <div class="bento">
+        <div class="bc a glass rv"><div class="ic">🔒</div><h3 data-i="b1h">100% private</h3><p data-i="b1p">Everything stays in your browser. Nothing is uploaded, nothing is tracked, and there is no account.</p></div>
+        <div class="bc b glass rv"><div class="ic">🗣️</div><h3 data-i="b2h">3 languages</h3><p data-i="b2p">English, தமிழ், and Tanglish, for the way you really talk.</p></div>
+        <div class="bc c glass rv"><div class="ic">✍️</div><h3 data-i="b3h">Yours to edit</h3><p data-i="b3p">The letter is a starting point. Change any word until it feels like you.</p></div>
+        <div class="bc d glass rv"><div class="ic">🕊️</div><h3 data-i="b4h">Kind by design</h3><p data-i="b4p">Gentle, warm, direct or firm: you choose the tone, and it stays respectful.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="help" style="padding-top:0">
+    <div class="wrap">
+      <div class="help glass rv">
+        <span class="eyebrow" data-i="hp_eye">You're not alone</span>
+        <h2 data-i="hp_h">Need a real person to talk to?</h2>
+        <p class="sub" data-i="hp_s">A letter can help, but some feelings deserve a human voice. In Sri Lanka you can call:</p>
+        <div class="hl">
+          <a href="tel:1333"><b>1333</b><small data-i="hp1">CCCline · free, 24/7</small></a>
+          <a href="tel:1926"><b>1926</b><small data-i="hp2">National Mental Health Helpline</small></a>
+          <a href="tel:119"><b>119</b><small data-i="hp3">Police · if anyone is in danger</small></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><b>Open Heart</b> · <span data-i="foot">Made with care in Jaffna. Not therapy or legal advice.</span></div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var root=document.documentElement;
+function store(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function load(k){try{return localStorage.getItem(k)}catch(e){return null}}
+var REDUCED=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ================= UI STRINGS: [English, Tamil, Tanglish] ================= */
+var U={
+nav_write:['Write a letter','கடிதம் எழுத','Letter ezhuthu'],
+nav_how:["Why it's safe",'பாதுகாப்பு','Safe-aa irukku'],
+nav_help:['Help','உதவி','Help'],
+badge:['Free · No sign-up · Private','இலவசம் · பதிவு இல்லை · தனிப்பட்டது','Free · Sign-up illa · Private'],
+h1:['Say what your <span class="g">heart</span> can\'t say.','மனதில் இருப்பதை, <span class="g">சொல்ல முடியாததை</span> எழுதுங்கள்.','Manasula irukkura <span class="g">solla mudiyaatha</span> vishayatha ezhuthu.'],
+lead:['Hard to say it out loud? Answer five quick questions and get a kind, honest letter you can edit, send, or just keep.','வாய்விட்டுச் சொல்ல முடியவில்லையா? ஐந்து எளிய கேள்விகளுக்குப் பதில் சொல்லுங்கள். அன்பான, நேர்மையான கடிதம் தயார். மாற்றலாம், அனுப்பலாம், அல்லது வைத்துக்கொள்ளலாம்.','Vaai vittu solla mudiyalaya? Anju simple questions-ku pathil sollunga. Anbaana, unmaiyaana letter ready. Edit pannalaam, anuppalaam, illa vechchukkalaam.'],
+cta1:['Write my letter','என் கடிதத்தை எழுது','En letter-ai ezhuthu'],
+cta2:["Why it's safe",'ஏன் பாதுகாப்பு','Ean safe'],
+t1:['Stays on your device','உங்கள் சாதனத்தில் மட்டும்','Un device-la mattum'],
+t2:['No AI, no servers','AI இல்லை, சர்வர் இல்லை','AI illa, server illa'],
+t3:['3 languages','3 மொழிகள்','3 mozhi'],
+fl1:["🕊️ I'm sorry",'🕊️ மன்னிக்கவும்','🕊️ Sorry'],
+fl2:['🌙 I miss you','🌙 மிஸ் பண்றேன்','🌙 Miss pannuren'],
+fl3:['🌸 Thank you','🌸 நன்றி','🌸 Thank you'],
+w_eye:['Letter writer','கடிதம் எழுதி','Letter writer'],
+w_h:["Let's write it together",'சேர்ந்து எழுதலாம்','Sernthu ezhuthalaam'],
+w_s:['No right or wrong answers. Nothing leaves this page.','சரி தவறு என்று எதுவும் இல்லை. எதுவும் இந்தப் பக்கத்தை விட்டுப் போகாது.','Sari thappu illa. Edhuvum intha page-ai vittu pogaadhu.'],
+q1:['Who is this letter for?','இந்தக் கடிதம் யாருக்கு?','Intha letter yaarukku?'],
+q2:['What do you want to say?','என்ன சொல்ல விரும்புகிறீர்கள்?','Enna solla virumbureenga?'],
+q3:['How are you feeling?','எப்படி உணர்கிறீர்கள்?','Eppadi feel pannureenga?'],
+q4:['A little detail','கொஞ்சம் விவரம்','Konjam detail'],
+q5:['What would help you most?','உங்களுக்கு எது அதிகம் உதவும்?','Ungalukku enna romba help aagum?'],
+h_one:['Pick one','ஒன்றைத் தேர்ந்தெடுங்கள்','Onnu choose pannunga'],
+h_many:['Pick any that fit','பொருந்துவதைத் தேர்ந்தெடுங்கள்','Porundhurathai choose pannunga'],
+h_opt:['Optional, but it makes the letter yours','விருப்பம்தான், ஆனால் கடிதத்தை உங்களுடையதாக்கும்','Optional, aanaa letter-ai unga style-la maathum'],
+l_their:['Their name','அவர்கள் பெயர்','Avanga peyar'],
+l_my:['Your name (for the sign-off)','உங்கள் பெயர் (கையொப்பத்திற்கு)','Unga peyar (sign-off-ku)'],
+p_their:['e.g. Priya','எ.கா. பிரியா','e.g. Priya'],
+p_my:['e.g. Kajan','எ.கா. கஜன்','e.g. Kajan'],
+p_what:['What happened? e.g. you cancelled our plans again without telling me','என்ன நடந்தது? எ.கா. சொல்லாமலே நம் திட்டத்தை மீண்டும் ரத்து செய்துவிட்டாய்','Enna nadanthuchu? e.g. sollaamale namma plan-ai thirumba cancel pannita'],
+back:['← Back','← பின்','← Back'],
+nxt:['Next','அடுத்து','Next'],
+wr:['Write my letter','கடிதம் எழுது','Letter ezhuthu'],
+stp:['Step {n} of 5','படி {n} / 5','Step {n} / 5'],
+r_eye:['Ready','தயார்','Ready'],
+r_h:['Your letter','உங்கள் கடிதம்','Unga letter'],
+r_tone:['Tone','தொனி','Tone'],
+r_lang:['Language','மொழி','Mozhi'],
+r_hint:['Tap the letter to edit any word.','எந்த வார்த்தையையும் மாற்ற கடிதத்தைத் தொடுங்கள்.','Edit panna letter-ai tap pannunga.'],
+a_copy:['Copy','நகலெடு','Copy'],
+a_regen:['Rewrite','மீண்டும் எழுது','Rewrite'],
+a_save:['Save privately','தனிப்பட்டதாகச் சேமி','Private-aa save'],
+a_burn:['Let it go','விட்டுவிடு','Let it go'],
+tip_h:['Before you send','அனுப்பும் முன்','Anuppura munnaadi'],
+tip1:['Read it out loud once. Does it sound like you?','ஒருமுறை சத்தமாகப் படித்துப் பாருங்கள். இது உங்கள் குரலா?','Oru thadava sathama padichchu paarunga. Idhu unga voice-aa?'],
+tip2:['Pick a calm moment, not the middle of an argument.','சண்டையின் நடுவில் அல்ல, அமைதியான நேரத்தைத் தேர்ந்தெடுங்கள்.','Sandai naduvula illa, calm-aana neram choose pannunga.'],
+tip3:["You can send it later. There's no rush.",'பிறகு கூட அனுப்பலாம். அவசரம் இல்லை.','Apparam kooda anuppalaam. Avasaram illa.'],
+r_edit:['← Change my answers','← என் பதில்களை மாற்று','← Answers maathanum'],
+r_new:['Start a new letter','புதிய கடிதம்','Pudhu letter'],
+d_h:['Saved on this device','இந்தச் சாதனத்தில் சேமித்தவை','Intha device-la saved'],
+d_open:['Open','திற','Open'],
+d_del:['Delete','நீக்கு','Delete'],
+h_eye:["Why it's safe",'பாதுகாப்பு','Safe-aa irukku'],
+h_h:['Built to feel safe','பாதுகாப்பாக உணர வடிவமைக்கப்பட்டது','Safe-aa feel panna design pannathu'],
+h_s:["Because these are the words you've been holding in.",'ஏனெனில் இவை நீங்கள் அடக்கி வைத்த வார்த்தைகள்.','Ean-na ithu nee adakki vechcha words.'],
+b1h:['100% private','100% தனிப்பட்டது','100% private'],
+b1p:['Everything stays in your browser. Nothing is uploaded, nothing is tracked, and there is no account.','எல்லாம் உங்கள் உலாவியிலேயே இருக்கும். எதுவும் பதிவேற்றப்படாது, கண்காணிக்கப்படாது, கணக்கும் தேவையில்லை.','Ellaam un browser-laye irukkum. Edhuvum upload aagaadhu, track aagaadhu, account-um venaam.'],
+b2h:['3 languages','3 மொழிகள்','3 mozhi'],
+b2p:['English, தமிழ், and Tanglish, for the way you really talk.','ஆங்கிலம், தமிழ், மற்றும் Tanglish, நீங்கள் உண்மையில் பேசும் விதத்தில்.','English, Tamil, Tanglish, nee real-aa pesura maathiri.'],
+b3h:['Yours to edit','நீங்களே மாற்றலாம்','Nee thaan edit pannalaam'],
+b3p:['The letter is a starting point. Change any word until it feels like you.','கடிதம் ஒரு தொடக்கம் மட்டுமே. உங்களுடையது போல் தோன்றும் வரை எந்த வார்த்தையையும் மாற்றுங்கள்.','Letter oru starting point thaan. Unga maathiri irukkura varaikkum edhaiyum maathunga.'],
+b4h:['Kind by design','அன்பாகவே வடிவமைக்கப்பட்டது','Anbaave design pannathu'],
+b4p:['Gentle, warm, direct or firm: you choose the tone, and it stays respectful.','மென்மை, அன்பு, நேரடி, உறுதி: தொனியை நீங்கள் தேர்ந்தெடுங்கள், மரியாதை எப்போதும் இருக்கும்.','Gentle, warm, direct, firm: tone-ai neenga choose pannunga, mariyaadhai eppavum irukkum.'],
+hp_eye:["You're not alone",'நீங்கள் தனியாக இல்லை','Nee thaniya illa'],
+hp_h:['Need a real person to talk to?','ஒரு மனிதரிடம் பேச வேண்டுமா?','Oru manushanta pesanuma?'],
+hp_s:['A letter can help, but some feelings deserve a human voice. In Sri Lanka you can call:','கடிதம் உதவலாம், ஆனால் சில உணர்வுகளுக்கு மனிதக் குரல் வேண்டும். இலங்கையில் அழைக்கலாம்:','Letter help aagum, aanaa sila feelings-ku manushan kural vendum. Sri Lanka-la call pannalaam:'],
+hp1:['CCCline · free, 24/7','CCCline · இலவசம், 24/7','CCCline · free, 24/7'],
+hp2:['National Mental Health Helpline','தேசிய மனநல உதவி எண்','National Mental Health Helpline'],
+hp3:['Police · if anyone is in danger','காவல்துறை · யாருக்காவது ஆபத்து என்றால்','Police · yaarukkavathu danger-na'],
+foot:['Made with care in Jaffna. Not therapy or legal advice.','யாழ்ப்பாணத்தில் அன்புடன் உருவாக்கப்பட்டது. இது சிகிச்சையோ சட்ட ஆலோசனையோ அல்ல.','Jaffna-la anbodu pannathu. Idhu therapy illa, legal advice-um illa.'],
+care:[
+ '<b>Things may feel very heavy right now.</b>A letter is fine, but you deserve a real person too. In Sri Lanka you can call <a href="tel:1333"><b style="display:inline">1333</b></a> (free, 24/7) or <a href="tel:1926"><b style="display:inline">1926</b></a>. If you or someone is in danger, call 119.',
+ '<b>இப்போது மனம் மிகவும் கனமாக இருக்கலாம்.</b>கடிதம் எழுதுவது சரிதான், ஆனால் உங்களுக்கு ஒரு மனிதரின் துணையும் தேவை. இலங்கையில் <a href="tel:1333"><b style="display:inline">1333</b></a> (இலவசம், 24/7) அல்லது <a href="tel:1926"><b style="display:inline">1926</b></a> அழையுங்கள். ஆபத்தில் இருந்தால் 119.',
+ '<b>Ippo manasu romba kanama irukkalaam.</b>Letter ezhuthalaam, aanaa unakku oru manushan thunaiyum vendum. Sri Lanka-la <a href="tel:1333"><b style="display:inline">1333</b></a> (free, 24/7) illa <a href="tel:1926"><b style="display:inline">1926</b></a> call pannunga. Danger-na 119.'],
+tone_soft:['Gentle','மென்மை','Gentle'],tone_warm:['Warm','அன்பு','Warm'],tone_direct:['Direct','நேரடி','Direct'],tone_firm:['Firm','உறுதி','Firm'],
+toast_copy:['Copied. Take a deep breath before you send.','நகலெடுக்கப்பட்டது. அனுப்பும் முன் ஒரு ஆழ்ந்த மூச்சு விடுங்கள்.','Copy aachchu. Anuppura munnaadi oru deep breath edunga.'],
+toast_ctrl:['Press Ctrl+C to copy','நகலெடுக்க Ctrl+C அழுத்தவும்','Copy panna Ctrl+C press pannunga'],
+toast_save:['Saved on this device only','இந்தச் சாதனத்தில் மட்டும் சேமிக்கப்பட்டது','Intha device-la mattum save aachchu'],
+toast_guard:['You edited the letter. Tap again to replace your edits.','கடிதத்தை மாற்றியுள்ளீர்கள். மாற்றங்களை நீக்க மீண்டும் தொடுங்கள்.','Letter-ai edit pannirukeenga. Maathanum-na thirumba tap pannunga.'],
+toast_go:['Let go. Sometimes writing it is enough.','விட்டுவிட்டீர்கள். சில சமயம் எழுதுவதே போதும்.','Let go. Sila neram ezhuthuradhe pothum.']
+};
+var LI={en:0,ta:1,tg:2};
+var LANGS=['en','ta','tg'];
+var ui=load('openheart-lang');if(LANGS.indexOf(ui)<0)ui='en';
+function t(k,l){return U[k][LI[l||ui]]}
+
+/* ================= OPTION LABELS ================= */
+var REL=[['partner','💞',['Partner','துணை','Partner']],['friend','🤝',['Friend','நண்பர்','Friend']],['parent','🏡',['Parent','பெற்றோர்','Amma / Appa']],['sibling','🫶',['Sibling','உடன்பிறப்பு','Sibling']],['boss','💼',['Boss or colleague','மேலாளர் / சக ஊழியர்','Boss / Colleague']],['other','✨',['Someone else','வேறொருவர்','Veroruthar']]];
+var SIT=[
+['ignored','👂',['I feel ignored','புறக்கணிக்கப்படுவதாக உணர்கிறேன்','Ennai ignore pannura maathiri irukku']],
+['hurt','💔',['Something hurt me','ஒன்று என்னை காயப்படுத்தியது','Oru vishayam hurt pannuchu']],
+['apology','🕊️',['I want to apologise','நான் மன்னிப்புக் கேட்க வேண்டும்','Naan sorry kekkanum']],
+['boundary','🚧',['I need to set a boundary','ஓர் எல்லை வகுக்க வேண்டும்','Boundary set pannanum']],
+['expectation','⚖️',["Expectations don't match",'எதிர்பார்ப்புகள் பொருந்தவில்லை','Expectations match aagala']],
+['miss','🌙',['I miss them','அவர்களை மிஸ் செய்கிறேன்','Miss pannuren']],
+['thanks','🌸',['I want to say thank you','நன்றி சொல்ல வேண்டும்','Thanks solanum']],
+['distance','🌿',['I need some space','கொஞ்சம் இடைவெளி வேண்டும்','Konjam space vendum']],
+['trust','🔐',['Trust has been shaken','நம்பிக்கை அசைந்துவிட்டது','Nambikkai aattam kandiruchu']]];
+var FEELS=[['hurt','💔',['Hurt','வேதனை','Hurt']],['angry','😤',['Angry','கோபம்','Kobam']],['sad','😢',['Sad','சோகம்','Sad']],['anxious','😰',['Anxious','கவலை','Kavalai']],['disappointed','😞',['Disappointed','ஏமாற்றம்','Yemaatram']],['lonely','🌧️',['Lonely','தனிமை','Thanimai']],['confused','😕',['Confused','குழப்பம்','Kuzhappam']],['tired','😮‍💨',['Tired','சோர்வு','Sorvu']]];
+var FEEL_TA={hurt:'வேதனையாக',angry:'கோபமாக',sad:'சோகமாக',anxious:'கவலையாக',disappointed:'ஏமாற்றமாக',lonely:'தனிமையாக',confused:'குழப்பமாக',tired:'சோர்வாக'};
+var OUT={def:['heard','apology','change','space','reconnect'],apology:['forgive','makeright','heard'],thanks:['none','reconnect'],miss:['reconnect','heard','none'],distance:['space','heard']};
+var OUTL={heard:['👂',['Be heard without interruption','இடைமறிக்காமல் கேட்கப்பட வேண்டும்','Idaimarikkaama ketkanum']],apology:['🕊️',['An honest apology','உண்மையான மன்னிப்பு','Unmaiyaana sorry']],change:['🔁',['Things to change','மாற வேண்டிய விஷயங்கள்','Maaranum vishayangal']],space:['🌿',['Some time and space','கொஞ்சம் நேரமும் இடமும்','Konjam neram & space']],reconnect:['💫',['Reconnect and spend time','மீண்டும் நெருங்கி நேரம் செலவிட','Marubadiyum sernthu irukka']],forgive:['🤍',['Forgiveness','மன்னிப்பு','Mannippu']],makeright:['🛠️',['A chance to make it right','சரிசெய்ய ஒரு வாய்ப்பு','Sari panna oru chance']],none:['🌼',["Nothing, I just want them to know",'ஒன்றுமில்லை, அவர்களுக்குத் தெரிந்தால் போதும்','Onnum illa, theriyanum-nu thaan']]};
+var EM={partner:'💞',friend:'🤝',parent:'🏡',sibling:'🫶',boss:'💼',other:'✨'};
+
+/* ================= LETTER CONTENT ================= */
+var D={
+ en:{
+  greet:{partner:'Hi,',friend:'Hey,',parent:'Dear Amma/Appa,',sibling:'Hey,',boss:'Hello,',other:'Hi,'},
+  named:function(rel,n){return (rel==='parent'?'Dear ':rel==='friend'||rel==='sibling'?'Hey ':'Hi ')+n+','},
+  open:{soft:["I've been wanting to tell you something, and I'm a little nervous.","This isn't easy for me to say, so please bear with me."],
+        warm:["You matter a lot to me, which is why I'm writing this.","Because I care about us, I want to be honest with you."],
+        direct:["I want to be straightforward with you.","There's something I need to say clearly."],
+        firm:["I need to say this calmly and clearly.","This is important to me, so I'm putting it plainly."]},
+  core:{ignored:"Lately I've been feeling unheard, and I didn't want to keep it bottled up.",
+        hurt:"Something that happened recently hurt me, and I'd rather talk about it than let it grow into resentment.",
+        apology:"I want to apologise. I know I got something wrong, and I take responsibility for it.",
+        boundary:"I need to set a boundary, because respecting my limits is what keeps us healthy.",
+        expectation:"I've realised that what I expect and what's happening between us don't match, and I'd like us to talk about it honestly.",
+        miss:"I've been thinking about you a lot, and I miss how things used to be between us.",
+        thanks:"I realised I've never properly thanked you, and you deserve to hear it.",
+        distance:"I need a little space right now, and I want to explain it so it isn't misunderstood.",
+        trust:"My trust has been shaken, and I need to be honest about how that feels."},
+  what:function(x){return 'To be specific: '+x},
+  feel:function(a){var n=a.map(function(f){return f});var s=n.length>1?n.slice(0,-1).join(', ')+' and '+n[n.length-1]:n[0];return 'I feel '+s+'.'},
+  fn:{hurt:'hurt',angry:'angry',sad:'sad',anxious:'anxious',disappointed:'disappointed',lonely:'lonely',confused:'confused',tired:'tired'},
+  ask:{heard:"All I'm asking is that you listen without interrupting, so I can feel heard.",apology:"An honest apology would mean a lot to me.",change:"I'd like us to find a way so this doesn't keep happening.",space:"I need some time to think. I'll reach out when I'm ready.",reconnect:"I'd really like us to reconnect and spend some time together.",forgive:"I hope that, in time, you can forgive me.",makeright:"Please tell me how I can make this right.",none:""},
+  close:{soft:["Thank you for reading this with an open heart.","Whatever you feel after reading this, I just needed you to know."],
+         warm:["I'm saying this out of care, and I hope it brings us closer.","Thank you for reading. I really value you."],
+         direct:["I'd like to hear your response.","Can we talk about this soon?"],
+         firm:["I hope you'll take this seriously and respect it.","This matters to me, and I'm asking you to hear it."]},
+  sign:function(n){return '- '+n}
+ },
+ ta:{
+  greet:{partner:'ஹாய்,',friend:'ஹாய்,',parent:'அம்மா/அப்பா,',sibling:'ஹாய்,',boss:'வணக்கம்,',other:'வணக்கம்,'},
+  named:function(rel,n){return n+','},
+  open:{soft:["{ul} ஒன்று சொல்ல வேண்டும் என்று நீண்ட நாளாக நினைத்தேன், கொஞ்சம் பயமாகவும் இருக்கிறது.","இதைச் சொல்வது எனக்கு எளிதல்ல, கொஞ்சம் பொறுமையாகப் படிக்கவும்."],
+        warm:["{nee} எனக்கு மிகவும் முக்கியம், அதனால்தான் இதை எழுதுகிறேன்.","நம் உறவின் மீது அன்பு இருப்பதால் உண்மையாகச் சொல்கிறேன்."],
+        direct:["நேராகச் சொல்கிறேன்.","ஒரு விஷயத்தைத் தெளிவாகச் சொல்ல வேண்டும்."],
+        firm:["இதை அமைதியாக, தெளிவாகச் சொல்ல வேண்டும்.","இது எனக்கு முக்கியம், அதனால் வெளிப்படையாகச் சொல்கிறேன்."]},
+  core:{ignored:"சமீபகாலமாக நான் கவனிக்கப்படாதது போல் உணர்கிறேன், இதை மனதுக்குள்ளேயே வைத்துக்கொள்ள விரும்பவில்லை.",
+        hurt:"சமீபத்தில் நடந்த ஒரு விஷயம் என்னை மிகவும் காயப்படுத்தியது. இதை மனதில் வைத்துக் கசப்பாக வளர விடாமல், பேசித் தீர்க்க விரும்புகிறேன்.",
+        apology:"நான் மன்னிப்புக் கேட்க வேண்டும். நான் ஒரு தவறு செய்துவிட்டேன் என்று தெரியும், அதற்கு நான் பொறுப்பேற்கிறேன்.",
+        boundary:"எனக்கு ஓர் எல்லை வகுக்க வேண்டியிருக்கிறது. என் எல்லைகளை மதித்தால்தான் நம் உறவு ஆரோக்கியமாக இருக்கும்.",
+        expectation:"நான் எதிர்பார்ப்பதற்கும் நடப்பதற்கும் இடையே இடைவெளி இருப்பதை உணர்ந்தேன். இதை நேர்மையாகப் பேசித் தெளிவுபடுத்த விரும்புகிறேன்.",
+        miss:"{aip} பற்றி அடிக்கடி நினைக்கிறேன். முன்பு நம்மிடையே இருந்தது போல மீண்டும் இருக்க வேண்டும் என்று ஏங்குகிறேன்.",
+        thanks:"இதுவரை சரியாக நன்றி சொன்னதே இல்லை என்று உணர்ந்தேன். அதைக் கேட்க {uk} முழு உரிமை இருக்கிறது.",
+        distance:"எனக்கு இப்போது கொஞ்சம் இடைவெளி தேவை. இதைத் தவறாகப் புரிந்துகொள்ளக் கூடாது என்பதற்காக விளக்குகிறேன்.",
+        trust:"நம்மிடையே இருந்த நம்பிக்கை அசைந்திருக்கிறது. அது எனக்கு எப்படி இருக்கிறது என்பதை நேர்மையாகச் சொல்ல வேண்டும்."},
+  what:function(x){return 'குறிப்பாகச் சொன்னால்: '+x},
+  feel:function(a){var s=a.length>1?a.map(function(x){return x+'வும்'}).join(' '):a[0];return 'நான் '+s+' உணர்கிறேன்.'},
+  fn:FEEL_TA,
+  ask:{heard:"நான் சொல்வதை இடைமறிக்காமல் கேட்க வேண்டும் என்பதே என் கோரிக்கை.",apology:"நடந்ததற்கு ஒரு உண்மையான மன்னிப்பு எனக்கு நிறைய அர்த்தம் தரும்.",change:"இது மீண்டும் நடக்காமல் இருக்க நாம் சேர்ந்து ஒரு வழி காண வேண்டும்.",space:"நான் யோசிக்க கொஞ்சம் நேரம் வேண்டும். தயாரானதும் நானே பேசுகிறேன்.",reconnect:"நாம் மீண்டும் நெருக்கமாகி, சேர்ந்து நேரம் செலவிட வேண்டும் என்று உண்மையாக விரும்புகிறேன்.",forgive:"என்னை மன்னிக்க முடியுமா என்று கேட்கிறேன். அதற்கு {uk} தேவையான நேரத்தை எடுத்துக்கொள்ளலாம்.",makeright:"இதை எப்படிச் சரி செய்யலாம் என்று {say}.",none:""},
+  close:{soft:["இதைத் திறந்த மனதுடன் படித்ததற்கு நன்றி.","படித்த பிறகு என்ன தோன்றினாலும், இதைச் சொல்ல வேண்டியிருந்தது."],
+         warm:["அக்கறையால்தான் இதைச் சொல்கிறேன். இது நம்மை நெருக்கமாக்கும் என்று நம்புகிறேன்.","படித்ததற்கு நன்றி. நான் {ai} மிகவும் மதிக்கிறேன்."],
+         direct:["இதற்கு {u} பதில் என்ன என்று தெரிந்துகொள்ள விரும்புகிறேன்.","இதைப் பற்றிப் பேசலாமா? எப்போது நேரம் இருக்கும்?"],
+         firm:["இதை மதித்து, தீவிரமாக எடுத்துக்கொள்ள வேண்டும் என்று கேட்டுக்கொள்கிறேன்.","இது எனக்கு மிகவும் முக்கியம், இதைக் கவனமாகக் கேட்க வேண்டுகிறேன்."]},
+  sign:function(n){return '- '+n}
+ },
+ tg:{
+  greet:{partner:'Hi,',friend:'Hey,',parent:'Amma/Appa,',sibling:'Hey,',boss:'Hello,',other:'Hi,'},
+  named:function(rel,n){return n+','},
+  open:{soft:["Oru vishayam solanum-nu romba naala yosichen, konjam bayama irukku.","Ithai solrathu enakku easy illa, konjam porumaiya padi."],
+        warm:["{nee} enakku romba mukkiyam, athanaala thaan ithai ezhuthuren.","Namma uravu mela anbu irukkurathaala unmaiyaa solren."],
+        direct:["Neradiyaa solren.","Oru vishayatha thelivaa sollanum."],
+        firm:["Ithai amaithiyaa, thelivaa sollanum.","Ithu enakku mukkiyam, athanaala thelivaa solren."]},
+  core:{ignored:"Konja naalaa naan kavanikkapadaama irukkura maathiri feel pannuren, ithai ullukkulle vachchukka virumbala.",
+        hurt:"Sameepathula nadantha oru vishayam enakku romba hurt aachchu. Ithai manasukkulle vachchu kobama maaraama, pesi theerkka virumburen.",
+        apology:"Naan sorry kekkanum. Naan oru thappu panniten-nu theriyum, athukku naan poruppu edukkuren.",
+        boundary:"Enakku oru ellai (boundary) vekkanum. Ennoda limits-ai mathichchaa thaan namma uravu nalla irukkum.",
+        expectation:"Naan ethirpaarkkirathukum nadakkirathukum gap irukku-nu purinjukitten. Ithai unmaiyaa pesi theliva pannanum.",
+        miss:"{uk} pathi romba yosichittu irukken. Munnaadi namma irunthathu maathiri irukkanum-nu miss pannuren.",
+        thanks:"Naan ippo varai sariyaa nandri sonnathe illa. Ithai kekka {uk} nichchayam thaguthi irukku.",
+        distance:"Enakku ippo konja space vendum. Ithai thappaa purinjukka koodaathu-nu solli vilakkuren.",
+        trust:"Namma uravu mela irundha nambikkai aattam kandirukku. Athu enakku eppadi irukku-nu unmaiyaa sollanum."},
+  what:function(x){return 'Konjam thelivaa sonnaa: '+x},
+  feel:function(a){var s=a.length>1?a.slice(0,-1).join(', ')+' & '+a[a.length-1]:a[0];return 'Naan '+s+'-aa feel pannuren.'},
+  fn:{hurt:'hurt',angry:'angry',sad:'sad',anxious:'anxious',disappointed:'disappointed',lonely:'lonely',confused:'confused',tired:'tired'},
+  ask:{heard:"Naan solrathai konjam porumaiya ketkanum-nu aasaippadren.",apology:"Nadanthathukku oru sorry kidaiththaa enakku manasu aaruthal aagum.",change:"Ini ithe maathiri nadakkaama irukka, ennoda sernthu oru vazhi paarpom.",space:"Konja neram enakku thaniya yosikka space vendum. Naan ready aanathum naane pesuren.",reconnect:"Marubadiyum pazhaiya maathiri pesanum, sernthu irukkanum-nu aasai.",forgive:"Ennai mannikka mudiyumaa-nu ketkiren, neram eduthukk{k}.",makeright:"Ithai eppadi sari pannalaam-nu {say}.",none:""},
+  close:{soft:["Padichchathukku nandri. {u} manasula enna irukku-nu {nee} sollalaam, naan ketkiren.","Ithai padikka neram eduththathukku nandri."],
+         warm:["Naan unmaiyaa anbaa solrathu ithu. Ithu namma uravai innum nalla aakkum-nu namburen.","Padichchathukku nandri. Naan {uk} romba mathikkiren."],
+         direct:["Ithukku {u} pathil enna-nu theriyanum.","Ithai pathi pesalaam, eppo free?"],
+         firm:["Ithai respect panni seriousa eduthukkanum-nu namburen.","Ithu enakku romba mukkiyam, ithai kavanamaa ketkanum-nu ketkiren."]},
+  sign:function(n){return '- '+n}
+ }
+};
+var FORMAL={parent:1,boss:1,other:1};
+var PH={
+ ta:{uk:['உனக்கு','உங்களுக்கு'],u:['உன்','உங்கள்'],ul:['உன்னிடம்','உங்களிடம்'],nee:['நீ','நீங்கள்'],ai:['உன்னை','உங்களை'],aip:['உன்னைப்','உங்களைப்'],say:['சொல்லு','சொல்லுங்கள்']},
+ tg:{uk:['unakku','ungalukku'],u:['un','ungal'],nee:['nee','neenga'],k:['o','onga'],say:['sollu','sollunga']}
+};
+function fmt(s,rel,lang){
+  var f=FORMAL[rel]?1:0,p=PH[lang];
+  if(!p)return s;
+  s=s.replace(/\{(\w+)\}/g,function(m,k){return p[k]?p[k][f]:m});
+  if(lang==='tg')s=s.replace(/(^|[.!?]\s+)([a-z])/g,function(m,a,b){return a+b.toUpperCase()});
+  return s;
+}
+function pick(a,i){return a[i%a.length]}
+function dot(x){x=x.trim();return /[.!?]$/.test(x)?x:x+'.'}
+
+/* ================= STATE ================= */
+var S={rel:'',sit:'',feel:[],out:'',tone:'soft',lang:ui,theirs:'',mine:'',what:'',v1:0,v2:0};
+var step=1,total=5,dirty=false,inResult=false;
+
+function outList(){return OUT[S.sit]||OUT.def}
+function gen(){
+  var L=D[S.lang],rel=S.rel,tn=S.tone,out=[];
+  out.push(S.theirs.trim()?L.named(rel,S.theirs.trim()):L.greet[rel]);
+  var p2=pick(L.open[tn],S.v1)+' '+L.core[S.sit];
+  if(S.what.trim())p2+=' '+L.what(dot(S.what));
+  out.push(p2);
+  var names=S.feel.map(function(f){return L.fn[f]});
+  var p3=[];if(names.length)p3.push(L.feel(names));if(L.ask[S.out])p3.push(L.ask[S.out]);
+  if(p3.length)out.push(p3.join(' '));
+  out.push(pick(L.close[tn],S.v2));
+  if(S.mine.trim())out.push(L.sign(S.mine.trim()));
+  return fmt(out.join('\n\n'),rel,S.lang);
+}
+function setWA(x){$('#wa').href='https://wa.me/?text='+encodeURIComponent(x)}
+function render(anim){var p=$('#paper');p.textContent=gen();dirty=false;setWA(p.textContent);if(anim){p.classList.remove('write');void p.offsetWidth;p.classList.add('write')}}
+
+/* ================= i18n APPLY ================= */
+function applyUI(){
+  root.setAttribute('lang',ui==='ta'?'ta':'en');
+  $$('[data-i]').forEach(function(e){var k=e.getAttribute('data-i');if(U[k])e.textContent=U[k][LI[ui]]});
+  $$('[data-ih]').forEach(function(e){var k=e.getAttribute('data-ih');if(U[k])e.innerHTML=U[k][LI[ui]]});
+  $$('[data-ip]').forEach(function(e){var k=e.getAttribute('data-ip');if(U[k])e.setAttribute('placeholder',U[k][LI[ui]])});
+  $('#care').innerHTML=U.care[LI[ui]];
+  $$('#toneSeg button').forEach(function(b){b.textContent=U['tone_'+b.getAttribute('data-v')][LI[ui]]});
+  $$('#uiLang button').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-v')===ui?'true':'false')});
+  buildAll();show(true);listDrafts();
+}
+var COL=['#ff6b8b','#ffb02e','#2ee6a0','#b79bff','#5ec8ff','#ff8fd0','#ffd23f','#8ef05a','#ff9a6b'];
+function buildOpts(box,items,sel,multi){
+  box.innerHTML='';
+  items.forEach(function(it,ix){
+    var b=document.createElement('button');b.type='button';b.setAttribute('data-v',it[0]);b.style.setProperty('--c',COL[ix%COL.length]);
+    var on=multi?S.feel.indexOf(it[0])>-1:sel===it[0];b.setAttribute('aria-pressed',on?'true':'false');
+    if(multi){b.className='chip';b.innerHTML='<span>'+it[1]+'</span>'}else{b.className='opt';b.innerHTML='<span class="em">'+it[1]+'</span>'}
+    var s=document.createElement('span');s.textContent=it[2][LI[ui]];b.appendChild(s);box.appendChild(b);
+  });
+}
+function buildAll(){
+  buildOpts($('#relOpts'),REL,S.rel);
+  buildOpts($('#sitOpts'),SIT,S.sit);
+  buildOpts($('#feelOpts'),FEELS,null,true);
+  buildOut();
+}
+function buildOut(){
+  if(outList().indexOf(S.out)<0)S.out='';
+  buildOpts($('#outOpts'),outList().map(function(id){return [id,OUTL[id][0],OUTL[id][1]]}),S.out);
+}
+
+/* ================= WIZARD ================= */
+function valid(){return step===1?!!S.rel:step===2?!!S.sit:step===5?!!S.out:true}
+function show(keep){
+  $$('[data-step]').forEach(function(f){var on=+f.getAttribute('data-step')===step;f.hidden=!on;if(on&&!keep){f.classList.remove('step');void f.offsetWidth;f.classList.add('step')}});
+  $$('#prog i').forEach(function(i,n){i.classList.toggle('on',n<step)});
+  $('#stepn').textContent=t('stp').replace('{n}',step);
+  $('#back').hidden=step===1;
+  $('#next').disabled=!valid();
+  $('#nextT').textContent=step===total?t('wr'):t('nxt');
+}
+function bindSingle(sel,key,after){
+  $(sel).addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b)return;
+    $$('button',$(sel)).forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+    S[key]=b.getAttribute('data-v');if(after)after();$('#next').disabled=!valid();
+  });
+}
+bindSingle('#relOpts','rel');
+bindSingle('#sitOpts','sit',function(){S.out=''});
+bindSingle('#outOpts','out');
+$('#feelOpts').addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;var v=b.getAttribute('data-v'),i=S.feel.indexOf(v);
+  if(i>-1){S.feel.splice(i,1);b.setAttribute('aria-pressed','false')}else{S.feel.push(v);b.setAttribute('aria-pressed','true')}
+});
+var HEAVY=/(suicid|kill myself|end my life|want to die|don'?t want to live|self[- ]?harm|hurt myself|cut myself|abus|he hits|she hits|hits me|beats me|beat me|violen|thatkolai|saaga vendum|saga vendum|saavu|kolai pannidu|தற்கொலை|சாக வேண்டும்|சாகணும்|செத்துவிடு|சாகலாம்|அடிக்கிறார்|அடிக்கிறான்|அடிக்கிறாள்|துன்புறுத்த)/i;
+function checkCare(){$('#care').classList.toggle('on',HEAVY.test($('#what').value+' '+$('#theirName').value))}
+$('#what').addEventListener('input',function(){S.what=this.value;$('#cnt').textContent=this.value.length;checkCare()});
+$('#theirName').addEventListener('input',function(){S.theirs=this.value});
+$('#myName').addEventListener('input',function(){S.mine=this.value});
+function scrollCard(){var r=$('#wizard').getBoundingClientRect();if(r.top<0||r.top>window.innerHeight*.5)$('#wizard').scrollIntoView({behavior:REDUCED?'auto':'smooth',block:'start'})}
+$('#next').addEventListener('click',function(){
+  if(!valid())return;
+  if(step===total){S.v1=Math.floor(Math.random()*9);S.v2=Math.floor(Math.random()*9);S.lang=ui;showResult();return}
+  step++;if(step===5)buildOut();show();scrollCard();
+});
+$('#back').addEventListener('click',function(){if(step>1){step--;show();scrollCard()}});
+function syncSeg(){
+  $$('#toneSeg button').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-v')===S.tone?'true':'false')});
+  $$('#langSeg button').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-v')===S.lang?'true':'false')});
+}
+function showResult(){
+  inResult=true;$('#wizard').hidden=true;$('#result').hidden=false;syncSeg();render(true);
+  $('#result').scrollIntoView({behavior:REDUCED?'auto':'smooth',block:'start'});
+  var r=$('#paper').getBoundingClientRect();setTimeout(function(){hearts(window.innerWidth/2,Math.min(window.innerHeight*.5,300),16)},350);
+}
+$('#edit').addEventListener('click',function(){inResult=false;$('#result').hidden=true;$('#wizard').hidden=false;step=5;buildOut();show();$('#wizard').scrollIntoView({behavior:REDUCED?'auto':'smooth',block:'start'})});
+$('#again').addEventListener('click',reset);
+function reset(){
+  S={rel:'',sit:'',feel:[],out:'',tone:'soft',lang:ui,theirs:'',mine:'',what:'',v1:0,v2:0};step=1;inResult=false;
+  $('#theirName').value='';$('#myName').value='';$('#what').value='';$('#cnt').textContent='0';$('#care').classList.remove('on');
+  $('#paper').classList.remove('burn');$('#result').hidden=true;$('#wizard').hidden=false;buildAll();show();$('#write').scrollIntoView({behavior:REDUCED?'auto':'smooth'});
+}
+
+/* ================= RESULT ================= */
+var pend=null,tt;
+function toast(m){var x=$('#toast');x.textContent=m;x.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){x.classList.remove('on')},2400)}
+function guard(fn,key){
+  if(dirty&&pend!==key){pend=key;toast(t('toast_guard'));setTimeout(function(){if(pend===key)pend=null},4000);return false}
+  pend=null;fn();return true;
+}
+function seg(sel,key){
+  $(sel).addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b)return;var v=b.getAttribute('data-v');if(S[key]===v)return;
+    guard(function(){S[key]=v;syncSeg();render(true)},'seg'+key);
+  });
+}
+seg('#toneSeg','tone');seg('#langSeg','lang');
+$('#regen').addEventListener('click',function(){guard(function(){S.v1++;S.v2++;render(true)},'regen')});
+$('#paper').addEventListener('input',function(){dirty=true;setWA($('#paper').innerText)});
+function letter(){return $('#paper').innerText.trim()}
+$('#copy').addEventListener('click',function(e){
+  var x=letter();
+  function ok(){toast(t('toast_copy'));var r=e.currentTarget.getBoundingClientRect();hearts(r.left+r.width/2,r.top,8)}
+  function fb(){var r=document.createRange();r.selectNodeContents($('#paper'));var s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy')?ok():toast(t('toast_ctrl'))}catch(er){toast(t('toast_ctrl'))}}
+  try{navigator.clipboard.writeText(x).then(ok,fb)}catch(er){fb()}
+});
+$('#burn').addEventListener('click',function(){
+  var p=$('#paper');p.classList.add('burn');
+  setTimeout(function(){toast(t('toast_go'));reset()},REDUCED?100:1700);
+});
+
+/* drafts */
+function drafts(){try{return JSON.parse(load('openheart-drafts')||'[]')}catch(e){return []}}
+function saveDrafts(a){store('openheart-drafts',JSON.stringify(a.slice(0,20)))}
+function listDrafts(){
+  var a=drafts(),box=$('#draftList');box.innerHTML='';$('#drafts').hidden=!a.length;
+  a.forEach(function(d){
+    var row=document.createElement('div');row.className='dr';
+    var em=document.createElement('span');em.className='em';em.textContent=EM[d.rel]||'✉️';
+    var p=document.createElement('p');p.textContent=d.text.replace(/\s+/g,' ').slice(0,120);
+    var o=document.createElement('button');o.type='button';o.textContent=t('d_open');
+    var x=document.createElement('button');x.type='button';x.className='del';x.textContent=t('d_del');
+    o.addEventListener('click',function(){inResult=true;$('#wizard').hidden=true;$('#result').hidden=false;$('#paper').textContent=d.text;dirty=true;setWA(d.text);$('#result').scrollIntoView({behavior:REDUCED?'auto':'smooth'})});
+    x.addEventListener('click',function(){saveDrafts(drafts().filter(function(z){return z.id!==d.id}));listDrafts()});
+    row.appendChild(em);row.appendChild(p);row.appendChild(o);row.appendChild(x);box.appendChild(row);
+  });
+}
+$('#save').addEventListener('click',function(){var a=drafts();a.unshift({id:Date.now(),rel:S.rel,text:letter()});saveDrafts(a);listDrafts();toast(t('toast_save'))});
+
+/* ================= EFFECTS ================= */
+function hearts(x,y,n){
+  if(REDUCED)return;
+  var set=['💗','💖','💞','🌸','✨','💜'];
+  for(var i=0;i<n;i++){
+    var s=document.createElement('span');s.className='hb';s.textContent=set[i%set.length];
+    s.style.left=x+'px';s.style.top=y+'px';
+    s.style.setProperty('--dx',(Math.random()*240-120)+'px');s.style.setProperty('--dy',(-60-Math.random()*190)+'px');s.style.setProperty('--rot',(Math.random()*80-40)+'deg');
+    s.style.animationDelay=(Math.random()*.25)+'s';document.body.appendChild(s);
+    (function(el){setTimeout(function(){el.remove()},1900)})(s);
+  }
+}
+$$('.glass').forEach(function(g){g.addEventListener('pointermove',function(e){var r=g.getBoundingClientRect();g.style.setProperty('--mx',(e.clientX-r.left)+'px');g.style.setProperty('--my',(e.clientY-r.top)+'px')})});
+var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12}):null;
+$$('.rv').forEach(function(e){io?io.observe(e):e.classList.add('in')});
+
+/* hero typewriter, cycling the three languages */
+var SAMPLES=[
+ ['English',"Priya,\n\nThis isn't easy for me to say, so please bear with me. I miss how things used to be between us."],
+ ['தமிழ்',"பிரியா,\n\nஇதைச் சொல்வது எனக்கு எளிதல்ல. முன்பு நம்மிடையே இருந்தது போல இருக்க வேண்டும் என்று ஏங்குகிறேன்."],
+ ['Tanglish',"Priya,\n\nIthai solrathu enakku easy illa. Munnaadi namma irunthathu maathiri irukkanum-nu miss pannuren."]
+];
+var seg2=(window.Intl&&Intl.Segmenter)?new Intl.Segmenter('ta',{granularity:'grapheme'}):null;
+function graphemes(s){return seg2?Array.from(seg2.segment(s),function(x){return x.segment}):Array.from(s)}
+var swi=0;
+function typeNext(){
+  var s=SAMPLES[swi%SAMPLES.length];swi++;$('#twTag').textContent=s[0];
+  var g=graphemes(s[1]),i=0,el=$('#tw');el.textContent='';
+  if(REDUCED){el.textContent=s[1];setTimeout(typeNext,6000);return}
+  (function tick(){
+    if(i<g.length){el.textContent+=g[i++];setTimeout(tick,38+Math.random()*36)}
+    else setTimeout(function(){el.style.transition='opacity .5s';el.style.opacity=0;setTimeout(function(){el.style.opacity=1;typeNext()},550)},2600);
+  })();
+}
+
+/* theme + language switchers */
+var th=load('openheart-theme');
+root.setAttribute('data-theme',th||'dark');
+$('#themeBtn').addEventListener('click',function(){var n=root.getAttribute('data-theme')==='dark'?'light':'dark';root.setAttribute('data-theme',n);store('openheart-theme',n);$('meta[name=theme-color]').setAttribute('content',n==='dark'?'#12031c':'#fff1dc')});
+$('#uiLang').addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;var v=b.getAttribute('data-v');if(v===ui)return;
+  ui=v;store('openheart-lang',v);
+  if(!inResult||!dirty)S.lang=v;
+  applyUI();
+  if(inResult){syncSeg();if(!dirty)render(true)}
+});
+
+applyUI();typeNext();
+if(location.hash==='#reset')reset();
+})();
+</script>
+</body>
+</html>
